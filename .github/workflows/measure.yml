@@ -1,0 +1,44 @@
+name: youtubei.js, measured
+
+# Eight public YouTube videos and their transcripts on eight cloud machines, asked for with youtubei.js and with this package.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  alone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-package-lock --no-audit --no-fund && npm ls --depth 0
+      - run: node tests/measure.mjs
+
+  # One machine after the other, one video at a time: the load of one customer.
+  with-suprsonic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-package-lock --no-audit --no-fund && npm ls --depth 0
+      - run: node tests/measure.mjs
+        env:
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}

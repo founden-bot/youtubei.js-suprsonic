@@ -1,0 +1,45 @@
+{
+  "name": "youtubei.js-suprsonic",
+  "version": "0.1.1",
+  "description": "youtubei.js that also delivers on servers: \"Sign in to confirm you're not a bot\", \"Streaming data not available\", 403 or a transcript that answers 400, and the video still comes. Change one line.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test tests/index.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "youtubei.js": "^16.0.0 || ^17.0.0 || ^18.0.0"
+  },
+  "homepage": "https://suprsonic.ai/integrations/youtubei-js?utm_source=youtubei.js&utm_medium=package",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/youtubei.js-suprsonic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/youtubei.js-suprsonic/issues",
+    "email": "support@suprsonic.ai"
+  },
+  "keywords": [
+    "youtubei.js",
+    "youtubei",
+    "innertube",
+    "youtube",
+    "youtube-downloader",
+    "youtube-transcript",
+    "transcript",
+    "video-downloader",
+    "download",
+    "not a bot",
+    "login required",
+    "server"
+  ]
+}

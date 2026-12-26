@@ -1,6 +1,6 @@
 {
   "name": "youtubei.js-suprsonic",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "youtubei.js that also delivers on servers: \"Sign in to confirm you're not a bot\", \"Streaming data not available\", 403 or a transcript that answers 400, and the video still comes. Change one line.",
   "license": "MIT",
   "type": "module",

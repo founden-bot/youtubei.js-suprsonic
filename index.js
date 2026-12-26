@@ -8,11 +8,23 @@
  * The key is read from SUPRSONIC_API_KEY, or given as Innertube.create({ suprsonic: { api_key } }).
  */
 
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { Innertube as Native, Misc, Session, Utils, YT } from "youtubei.js";
 
 export * from "youtubei.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
+
+function savedKey() {
+  try {
+    const root = (globalThis.process?.env?.XDG_CONFIG_HOME || "").trim() || join(homedir(), ".config");
+    return readFileSync(join(root, "suprsonic", "key"), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
 const API = "https://suprsonic.ai/v1/video";
 const KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=youtubei.js&utm_medium=package";
 const CREDITS = { mp4: 3, m4a: 2, transcript: 1 };
@@ -37,11 +49,11 @@ const reason = (error) => {
 /** One answer of the API. A long video is asked for again until its file is ready: asking is free, and asking again for the
  * same file never starts or charges a second one. */
 async function ask(path, body, settings, refusal, credits) {
-  const key = String(settings.api_key || globalThis.process?.env?.SUPRSONIC_API_KEY || "").trim();
+  const key = String(settings.api_key || globalThis.process?.env?.SUPRSONIC_API_KEY || savedKey()).trim();
   const cause = refusal?.error;
   if (!key) {
     throw failed(
-      `${refusal?.said || "YouTube refused this machine"}. Suprsonic can fetch it: set SUPRSONIC_API_KEY to a key from ${KEY_PAGE} ` +
+      `${refusal?.said || "YouTube refused this machine"}. Suprsonic can fetch it: run \`npx suprsonic-ai-sdk login\` or \`uvx suprsonic login\` (saves ~/.config/suprsonic/key) or set SUPRSONIC_API_KEY from ${KEY_PAGE} ` +
         `(25 free credits, ${credits} for this)`,
       { error_type: "NO_KEY" },
       cause,

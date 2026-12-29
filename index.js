@@ -15,7 +15,7 @@ import { Innertube as Native, Misc, Session, Utils, YT } from "youtubei.js";
 
 export * from "youtubei.js";
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 
 function savedKey() {
   try {

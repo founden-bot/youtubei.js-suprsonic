@@ -154,7 +154,7 @@ test("a live broadcast is left to youtubei.js", async () => {
 
 test("without a key the error says what YouTube said and where a key is", async () => {
   delete process.env.SUPRSONIC_API_KEY;
-  await assert.rejects((await client()).download(ID), (error) => error.info.error_type === "NO_KEY" && /not a bot\. Suprsonic can fetch it: set SUPRSONIC_API_KEY .*get-api-key/.test(error.message));
+  await assert.rejects((await client()).download(ID), (error) => error.info.error_type === "NO_KEY" && /not a bot\. Suprsonic can fetch it: .*login.*SUPRSONIC_API_KEY .*get-api-key/.test(error.message));
   const yt = await client({ suprsonic: { api_key: "omk_given" } });
   assert.deepEqual(await read(await yt.download(ID)), BYTES);
 });

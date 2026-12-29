@@ -87,7 +87,7 @@ Search, channels, playlists, comments and everything else are youtubei.js's own.
 | A transcript | 1 credit |
 | The same file again within an hour, or one that does not arrive | nothing |
 
-500 credits are $9 once, and do not expire: about 166 videos. Monthly plans bring a video to about $0.03
+500 credits are $9 once, valid for 12 months: about 166 videos. Monthly plans bring a video to about $0.03
 ([prices](https://suprsonic.ai/plans?utm_source=youtubei.js&utm_medium=readme)).
 
 ## When something goes wrong
